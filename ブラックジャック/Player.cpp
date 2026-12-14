@@ -46,3 +46,8 @@ void Player::ClearCards()
 {
     hands.clear();
 }
+
+bool Player::IsBlackJack() const
+{
+    return hands.size() == 2 && GetTotalPoint() == 21;
+}

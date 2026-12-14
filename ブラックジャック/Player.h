@@ -12,4 +12,6 @@ public:
     void DisplayCards() const;
     int GetTotalPoint() const;
     void ClearCards();
+
+    bool IsBlackJack() const;  // ’Ç‰Á
 };
