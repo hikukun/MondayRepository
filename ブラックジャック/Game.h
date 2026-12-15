@@ -10,7 +10,7 @@ private:
     Deck deck;
     Player player;
     Dealer dealer;
-    Tip tip;
+    Chip chip;
 
     void InitializeGame();
     void PlayerTurn();

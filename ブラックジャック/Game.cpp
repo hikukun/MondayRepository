@@ -69,7 +69,7 @@ void Game::DealerTurn()
 
 void Game::StartGame()
 {
-    while (tip.GetChips() > 0)
+    while (chip.GetChips() > 0)
     {
         std::cout << "\n===== ブラックジャック =====\n";
 
@@ -90,7 +90,7 @@ void Game::StartGame()
 
         Judge();
 
-        if (tip.GetChips() <= 0)
+        if (chip.GetChips() <= 0)
         {
             std::cout << "チップがなくなりました！ゲーム終了です。\n";
             break;
@@ -114,7 +114,7 @@ void Game::Betting()
     int amount;
 
     std::cout << "\n所持チップ: "
-        << tip.GetChips() << "枚\n";
+        << chip.GetChips() << "枚\n";
 
     while (true)
     {
@@ -129,7 +129,7 @@ void Game::Betting()
             continue;
         }
 
-        if (tip.BetChips(amount))
+        if (chip.BetChips(amount))
         {
             std::cout << amount << "枚賭けました！\n";
             break;
@@ -144,7 +144,7 @@ void Game::Judge()
     int playerPoint = player.GetTotalPoint();
     int dealerPoint = dealer.GetTotalPoint();
 
-    int bet = tip.GetBet();
+    int bet = chip.GetBet();
     int payout = 0;
 
     bool playerBlackJack = player.IsBlackJack();
@@ -193,9 +193,9 @@ void Game::Judge()
         payout = bet;
     }
 
-    tip.AddChips(payout);
+    chip.AddChips(payout);
 
     std::cout << "獲得チップ: " << payout << "枚\n";
     std::cout << "現在のチップ: "
-        << tip.GetChips() << "枚\n";
+        << chip.GetChips() << "枚\n";
 }

@@ -1,22 +1,22 @@
 #include "Tip.h"
 
-Tip::Tip() : chips(20), bet(0)
+Chip::Chip() : chips(20), bet(0)
 {}
 
 // 所持チップを取得
-int Tip::GetChips() const
+int Chip::GetChips() const
 {
     return chips;
 }
 
 // 賭けたチップを取得
-int Tip::GetBet() const
+int Chip::GetBet() const
 {
     return bet;
 }
 
 // チップを賭ける
-bool Tip::BetChips(int amount)
+bool Chip::BetChips(int amount)
 {
     if (amount <= 0 || amount > chips)
     {
@@ -30,14 +30,38 @@ bool Tip::BetChips(int amount)
 }
 
 // チップを獲得する
-void Tip::AddChips(int amount)
+void Chip::AddChips(int amount)
 {
     chips += amount;
 }
 
 // 賭けたチップを返却する
-void Tip::RefundChips()
+void Chip::RefundChips()
 {
     chips += bet;
+    bet = 0;
+}
+
+// チップ精算
+void Chip::Settle(ChipResult result)
+{
+    switch (result)
+    {
+    case ChipResult::Win:
+        AddChips(bet * 2);
+        break;
+
+    case ChipResult::BlackJack:
+        AddChips(bet * 2); // 仮の配当
+        break;
+
+    case ChipResult::Draw:
+        RefundChips();
+        return;
+
+    case ChipResult::Lose:
+        break;
+    }
+
     bet = 0;
 }
